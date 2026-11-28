@@ -1,0 +1,9 @@
+# claims/dev/hello-app.yaml
+apiVersion: example.org/v1alpha1
+kind: App
+metadata:
+  name: hello-app
+  namespace: dev
+spec:
+  image: nginx:latest
+  replicas: 2
