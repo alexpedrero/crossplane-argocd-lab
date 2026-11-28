@@ -43,14 +43,19 @@ spec:
                             - name: app
                               image: PLACEHOLDER
             patches:
+              # O XR gerado a partir de uma Claim tem nome aleatório (ex: hello-app-x7k2p).
+              # Usamos os labels que o Crossplane põe no XR para recuperar o nome e o namespace da Claim.
               - type: FromCompositeFieldPath
-                fromFieldPath: metadata.name
+                fromFieldPath: metadata.labels[crossplane.io/claim-name]
                 toFieldPath: spec.forProvider.manifest.metadata.name
               - type: FromCompositeFieldPath
-                fromFieldPath: metadata.name
+                fromFieldPath: metadata.labels[crossplane.io/claim-namespace]
+                toFieldPath: spec.forProvider.manifest.metadata.namespace
+              - type: FromCompositeFieldPath
+                fromFieldPath: metadata.labels[crossplane.io/claim-name]
                 toFieldPath: spec.forProvider.manifest.spec.selector.matchLabels.app
               - type: FromCompositeFieldPath
-                fromFieldPath: metadata.name
+                fromFieldPath: metadata.labels[crossplane.io/claim-name]
                 toFieldPath: spec.forProvider.manifest.spec.template.metadata.labels.app
               - type: FromCompositeFieldPath
                 fromFieldPath: spec.image
